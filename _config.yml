@@ -2,5 +2,3 @@
 # deploy in .github/workflows/pages.yml does not use Jekyll and ignores this file.
 exclude:
   - README.md
-  - tailwind.config.js
-  - tailwind.input.css

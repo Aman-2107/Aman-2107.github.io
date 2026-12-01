@@ -1,8 +1,8 @@
-# Builds the site (compiling Tailwind) and deploys it to GitHub Pages.
+# Builds the site and deploys it to GitHub Pages.
 #
 # It deploys only once Settings -> Pages -> Build and deployment -> Source is "GitHub Actions".
-# Until then GitHub keeps publishing the branch as before, the page loads Tailwind from its CDN,
-# and this workflow only checks that the site builds.
+# Until then GitHub keeps publishing the branch as before, and this workflow only checks that the
+# site builds.
 name: Deploy to GitHub Pages
 
 on:
@@ -34,16 +34,6 @@ jobs:
         with:
           fetch-depth: 0 # the sitemap's lastmod dates come from git history
           persist-credentials: false
-
-      # Tailwind's standalone CLI, pinned by checksum. When changing the version, change it in
-      # .github/scripts/build-site.sh too, and take the new hash from the release's sha256sums.txt.
-      - name: Fetch the Tailwind CLI
-        run: |
-          curl -fsSL -o "$RUNNER_TEMP/tailwindcss" \
-            https://github.com/tailwindlabs/tailwindcss/releases/download/v3.4.19/tailwindcss-linux-x64
-          echo "4af3198c015616ea7d6617974ec3d70d987ecc00c1ca8463b0a30fd65cc7c06e  $RUNNER_TEMP/tailwindcss" | sha256sum -c -
-          chmod +x "$RUNNER_TEMP/tailwindcss"
-          echo "TAILWIND=$RUNNER_TEMP/tailwindcss" >> "$GITHUB_ENV"
 
       - name: Build the site
         run: bash .github/scripts/build-site.sh _site
